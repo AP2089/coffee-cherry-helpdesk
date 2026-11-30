@@ -19,6 +19,7 @@ jobs:
           node-version: 22
           cache: npm
 
+      - run: npm install -g npm@10.9.4
       - run: npm ci
       - run: npm run format:check
       - run: npm run lint
