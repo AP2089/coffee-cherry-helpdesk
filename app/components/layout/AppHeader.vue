@@ -12,7 +12,6 @@ const auth = useAuthStore()
 const roleLabel = computed(() => {
   if (auth.user?.role === UserRole.Admin) return 'Администратор'
   if (auth.isGuest) return 'Гость'
-  if (auth.user?.role === UserRole.Manager) return 'Менеджер'
   return 'Оператор'
 })
 </script>

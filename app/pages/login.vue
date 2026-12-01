@@ -56,6 +56,15 @@ const onSubmit = handleSubmit(async (values) => {
       <form @submit="onSubmit">
         <BrandLogo size="lg" />
         <p class="mt-1 text-sm text-muted-foreground">Helpdesk</p>
+        <p
+          class="mt-4 rounded-md border border-border bg-muted px-3 py-2 text-sm text-muted-foreground"
+        >
+          Для входа: логин guest, пароль guest
+        </p>
+
+        <Alert v-if="auth.error" variant="destructive" class="mt-4">
+          <AlertDescription>{{ errorMessage }}</AlertDescription>
+        </Alert>
 
         <div class="mt-6 space-y-4">
           <div class="space-y-2">
@@ -77,10 +86,6 @@ const onSubmit = handleSubmit(async (values) => {
             <p v-if="errors.password" class="text-xs text-destructive">{{ errors.password }}</p>
           </div>
         </div>
-
-        <Alert v-if="auth.error" variant="destructive" class="mt-4">
-          <AlertDescription>{{ errorMessage }}</AlertDescription>
-        </Alert>
 
         <Button
           type="submit"
